@@ -4,7 +4,7 @@ Main points:
 
 * Define a Boolean mask to filter the data
 * Pass data and weights to the lmfit.model.fit function to make data range selection as concise as possible 
-
+* Implement a data selection algorithm
 
 ```python
 import rheofit
