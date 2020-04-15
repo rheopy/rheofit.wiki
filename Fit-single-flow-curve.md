@@ -45,4 +45,24 @@ pb.tidy({'example_data':res_fit})
 ```
 ![image](https://user-images.githubusercontent.com/5448255/79388629-a4a07a80-7f3b-11ea-9fcd-8bf154da3862.png)
 
+```python
+data=rheofit.rheodata.example_emulsion()
+model=rheofit.models.TC_model
 
+min_shear_rate=0
+max_shear_rate=10000
+
+mask=(data['Shear rate']>=min_shear_rate) & (data['Shear rate']<=max_shear_rate)
+
+res_fit=model.fit(data['Stress'],x=data['Shear rate'],weights=1/(0.1*data[mask]['Stress']),nan_policy='omit')
+
+while res_fit.params['TC_gammadot_crit'].value> min(data[mask]['Shear rate']):
+    min_shear_rate=res_fit.params['TC_gammadot_crit'].value
+    max_shear_rate=10000
+    mask=(data['Shear rate']>=min_shear_rate) & (data['Shear rate']<=max_shear_rate)
+    res_fit=model.fit(data['Stress'],x=data['Shear rate'],weights=1/(0.1*data[mask]['Stress']),nan_policy='omit')
+    
+pb.tidy({'example_data': res_fit})
+```
+
+![image](https://user-images.githubusercontent.com/5448255/79391718-0ebb1e80-7f40-11ea-895c-5aa9478fec0a.png)
