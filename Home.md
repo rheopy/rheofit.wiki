@@ -1,3 +1,3 @@
 # Some example code for usual workflow:
 
-Fit single flow curve
+[Fit Single Flow Curve](https://github.com/rheopy/rheofit/wiki/Fit-single-flow-curve)
